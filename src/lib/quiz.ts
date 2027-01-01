@@ -2,6 +2,8 @@
 export interface Question {
   id: string;
   q: string;
+  /** Markup of the picture that goes with it. */
+  picture?: string;
   options: string[];
   /** Place of the right option, from 0. */
   answer: number;

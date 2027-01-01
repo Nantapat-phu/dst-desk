@@ -12,6 +12,7 @@ test('a chapter needs only a title', () => {
 test('mistakes in questions are refused', () => {
   const ok = (change: object) => chapterSchema.safeParse({ title: 'T', pretest: [{ ...q, ...change }] }).success;
   assert.equal(ok({}), true);
+  assert.equal(ok({ picture: 'robot-ways' }), true);
   assert.equal(ok({ answer: 'C' }), false); // only two options
   assert.equal(ok({ why: undefined }), false);
   assert.equal(ok({ wyh: 'x' }), false); // misspelled name

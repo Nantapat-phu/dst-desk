@@ -2,7 +2,6 @@
 import type { GetStaticPaths } from 'astro';
 import AllCourses from '../../components/AllCourses.astro';
 import ClassTimes from '../../components/ClassTimes.astro';
-import Countdown from '../../components/Countdown.astro';
 import Sprite from '../../components/Sprite.astro';
 import Tile from '../../components/Tile.astro';
 import { courses, isLab, partnerOf } from '../../data/courses';
@@ -16,7 +15,7 @@ const { course } = Astro.props;
 const lab = isLab(course.slug), partner = partnerOf(course.slug);
 const chapters = (await getChapters()).filter((c) => c.course === course), first = chapters.find((c) => c.ready);
 const post = (await getPosts()).find((p) => p.course === course);
-const details = course.instructor || course.midterm || course.links;
+const details = course.grading || course.links;
 ---
 <Base title={course.name} tools>
   <div class={`main theme-${course.theme}`}>
@@ -58,12 +57,16 @@ const details = course.instructor || course.midterm || course.links;
       {(details || partner || post) && (
         <aside>
           <h2 class="heading">{details ? 'Course details' : 'Use with this'}</h2>
-          {details && (
+          {course.links && (
             <dl class="facts">
-              {course.instructor && <><dt>Instructor</dt><dd>{course.instructor}</dd></>}
-              {course.midterm && <><dt>Midterm</dt><dd><Countdown date={course.midterm} /></dd></>}
-              {course.links && <><dt>Links</dt><dd class="links">{course.links.map((l) => <a class="link" href={l.url} target="_blank" rel="noopener">{l.title}</a>)}</dd></>}
+              <dt>Links</dt><dd class="links">{course.links.map((l) => <a class="link" href={l.url} target="_blank" rel="noopener">{l.title}</a>)}</dd>
             </dl>
+          )}
+          {course.grading && (
+            <table>
+              <thead><tr><th scope="col">Grading</th><th scope="col">Share</th></tr></thead>
+              <tbody>{course.grading.map(([part, percent]) => <tr><th scope="row">{part}</th><td>{percent}%</td></tr>)}</tbody>
+            </table>
           )}
           <div class="pair">
             {partner && (
@@ -93,6 +96,10 @@ const details = course.instructor || course.midterm || course.links;
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .others { margin-top: 52px; }
+  table { width: 100%; margin-bottom: 26px; border-collapse: collapse; }
+  th, td { padding: 8px 0 6px; border-bottom: 1px solid #35405F; font-weight: 600; text-align: left; }
+  thead th { color: var(--muted); font-weight: 400; }
+  :is(th, td):last-child { text-align: right; font-variant-numeric: tabular-nums; }
 
   ol { display: grid; gap: 10px; }
   li {

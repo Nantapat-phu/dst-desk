@@ -4,6 +4,7 @@ import { courses } from '../data/courses';
 import Base from '../layouts/Base.astro';
 import { getChapters, questionsIn } from '../lib/content';
 import '../styles/quiz.css';
+import '../styles/figure.css';
 
 const chapters = await getChapters();
 const pool = courses.map(({ slug, name, theme }) => ({ slug, name, theme, questions: chapters.filter((c) => c.course.slug === slug).flatMap((c) => [...questionsIn(c, 'pre'), ...questionsIn(c, 'post')]) }));

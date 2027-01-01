@@ -11,6 +11,9 @@ const TICK = 'm4.5 12.5 5 5L20 6.5', CROSS = 'M6 6l12 12M18 6 6 18';
 /** data-astro-reload lets the browser itself move to a topic on this page. */
 const Read = ({ topic, url }: { topic: string; url: string }) => <a className="link" href={url} data-astro-reload={url.startsWith('#') || undefined}>Read: {topic}</a>;
 
+/** Markup from question-pictures.ts, never from a visitor. */
+const Drawing = ({ markup }: { markup?: string }) => markup && <div className="picture" lang="th" dangerouslySetInnerHTML={{ __html: markup }} />;
+
 export function AnswerMode() {
   const { instant } = useStore(), id = useId();
   return (
@@ -67,6 +70,7 @@ export function Ask({ name, run, all, send, onSend }: { name: string; run: Run; 
         <p role="status">{shown && (mine === x.answer ? <b className="good">Correct</b> : <b className="bad">Not quite, it is {'ABCD'[x.answer]}</b>)}</p>
       </div>
       <h2 className="question" lang="th">{x.q}</h2>
+      <Drawing markup={x.picture} />
       <div className="options" lang="th">
         {x.options.map((text, i) => {
           const right = shown && i === x.answer, wrong = shown && i === mine && !right;
@@ -135,6 +139,7 @@ export function Result({ run, all, kind, extra, retry, children }: { run: Run; a
               {good ? <Icon label="Correct" path={TICK} tone="good" /> : <Icon label="Wrong" path={CROSS} tone="bad" />}
               <div>
                 <h3 lang="th">{x.q}</h3>
+                <Drawing markup={x.picture} />
                 <dl>{!good && <><dt>Your answer</dt><dd lang="th">{x.options[mine] ?? 'Not answered'}</dd></>}<dt>Answer</dt><dd lang="th"><b>{x.options[x.answer]}</b></dd></dl>
                 <p lang="th">{x.why}</p>
                 {!good && <Read topic={x.topic} url={x.read} />}

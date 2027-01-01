@@ -3,7 +3,7 @@
 interface Props { date: string }
 const { date } = Astro.props;
 ---
-<time datetime={date}>{new Date(date).toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>
+<time datetime={date}>{new Date(date).toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>{' '}
 <b data-until={date}>&nbsp;</b>
 
 <script>

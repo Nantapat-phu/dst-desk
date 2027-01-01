@@ -11,6 +11,7 @@ import { count } from '../../lib/quiz';
 import { url } from '../../lib/url';
 import '../../styles/quiz.css';
 import '../../styles/read.css';
+import '../../styles/figure.css';
 
 export const getStaticPaths = (async () => {
   const all = await getChapters();
@@ -71,7 +72,7 @@ const near = [['Previous', previous], ['Next', next]] as const;
             {next?.ready && <a class="key two-lines" href={`${next.href}#summary`}><span>Next chapter</span><small>{next.title}</small></a>}
           </div>
         )}
-        {chapter.draft && <p class="sample">เนื้อหาตัวอย่าง ยังไม่ขึ้นเว็บจริง</p>}
+        {chapter.draft && <p class="sample">แบบร่าง ยังไม่ขึ้นเว็บจริง</p>}
       </article>
 
       {(pairs.length > 0 || links.length > 0 || due) && (
@@ -97,6 +98,7 @@ const near = [['Previous', previous], ['Next', next]] as const;
   import { get, subscribe } from '../../lib/store';
   import { onPage } from '../../lib/page';
   import '../../lib/try-risk';
+  import '../../lib/ml-figure';
 
   // #pre and #post open a test, anything else is the summary. The CSS below does the showing.
   function markStep() {

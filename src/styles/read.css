@@ -5,6 +5,7 @@
 .read { max-width: 830px; padding: 0 28px; color: #EDF0F9; font: 400 18px/1.8 var(--read); }
 .read > :first-child { margin-top: 0; }
 .read h2 { margin: 46px 0 12px; color: #fff; font-size: 27px; line-height: 1.25; scroll-margin-top: 24px; }
+.read h3 { margin: 30px 0 8px; color: #fff; font-size: 21px; line-height: 1.35; }
 .read p { margin-bottom: 14px; }
 .read > p:first-child { margin-bottom: 16px; color: var(--muted); font-size: 18px; }
 .read strong { color: #fff; font-weight: 600; }
@@ -42,7 +43,7 @@
 .read td { padding: 8px 14px 8px 0; border-top: 1px solid #35405F; vertical-align: top; }
 
 .read figure { margin: 0 0 22px; }
-.read figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; }
+.read figcaption { margin-top: 10px; color: var(--muted); font-size: 16px; text-align: center; }
 /* boxes inside boxes, from the outer layer to what they protect */
 .read .layers, .read .layers div { padding: 5px 14px 10px; border-radius: 10px; background: color-mix(in srgb, var(--deep) 55%, var(--page)); color: #fff; font-size: 16px; line-height: 1.6; }
 .read .layers div { margin-top: 4px; background: var(--deep); }

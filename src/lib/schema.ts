@@ -3,6 +3,8 @@ import { z } from 'astro/zod';
 
 const question = z.strictObject({
   q: z.string(),
+  /** Name of a drawing in question-pictures.ts, for a question that cannot be answered without seeing something. */
+  picture: z.string().optional(),
   options: z.array(z.string()).min(2).max(4),
   answer: z.enum(['A', 'B', 'C', 'D']),
   why: z.string(),

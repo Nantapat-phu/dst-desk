@@ -58,6 +58,8 @@ The rest of the topic.
 
 - `topic` must match a `##` heading in the same file. It links a missed question back to that topic.
 - `posttest` works the same way as `pretest`.
+- A question that needs a picture takes `picture:` with the name of a drawing in `src/lib/question-pictures.ts`. An unknown name stops the build.
+- `outline` in `src/data/courses.ts` lists the chapter titles of a course. A title without a published file shows as not written yet.
 - Chapters with `draft: true` only show on your own computer. Remove the line to publish.
 - Blog posts go in `src/content/blog/` and need a `title`, `course`, `date` and `description`.
 
