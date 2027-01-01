@@ -1,0 +1,33 @@
+/* Pictures are strips of 20 frames that play while their link, button or tile is pointed at or focused. */
+@property --frame { syntax: '<integer>'; inherits: false; initial-value: 0; }
+
+.sprite-ml { --still: url('../assets/sprites/ml-still.webp'); --frames: url('../assets/sprites/ml.webp'); }
+.sprite-ml-lab { --still: url('../assets/sprites/ml-lab-still.webp'); --frames: url('../assets/sprites/ml-lab.webp'); }
+.sprite-iot { --still: url('../assets/sprites/iot-still.webp'); --frames: url('../assets/sprites/iot.webp'); }
+.sprite-iot-lab { --still: url('../assets/sprites/iot-lab-still.webp'); --frames: url('../assets/sprites/iot-lab.webp'); }
+.sprite-security { --still: url('../assets/sprites/security-still.webp'); --frames: url('../assets/sprites/security.webp'); }
+.sprite-security-lab { --still: url('../assets/sprites/security-lab-still.webp'); --frames: url('../assets/sprites/security-lab.webp'); }
+.sprite-mobile { --still: url('../assets/sprites/mobile-still.webp'); --frames: url('../assets/sprites/mobile.webp'); }
+.sprite-industry { --still: url('../assets/sprites/industry-still.webp'); --frames: url('../assets/sprites/industry.webp'); }
+.sprite-industry-tall { --still: url('../assets/sprites/industry-tall-still.webp'); --frames: url('../assets/sprites/industry-tall.webp'); }
+.sprite-exam { --still: url('../assets/sprites/exam-still.webp'); --frames: url('../assets/sprites/exam.webp'); }
+.sprite-search { --still: url('../assets/sprites/search-still.webp'); --frames: url('../assets/sprites/search.webp'); }
+
+.sprite { display: block; flex: none; background: var(--still) 0 0 / 100% 100% no-repeat; }
+/* stands inside a tile, sized by place() in lib/sprite.ts */
+.placed {
+  position: absolute; width: calc(var(--w) * var(--z, 1)); height: calc(var(--h) * var(--z, 1));
+  left: calc(var(--c) - var(--x) * var(--z, 1)); bottom: calc(var(--b) - var(--y) * var(--z, 1));
+}
+.sprite.ready { background: var(--frames) calc(var(--frame) * 100% / 19) 0 / 2000% 100% repeat-x; }
+:is(a, .tile, button):is(:hover, :focus-visible, :focus-within, :active) > .sprite, a:is(:hover, :focus-visible) > .thumb > .sprite { --frame: 19; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sprite { transition: --frame .95s linear; }
+  /* these four loop instead of playing once */
+  :is(.sprite-iot, .sprite-industry, .sprite-industry-tall, .sprite-exam) { transition: none; animation: play 1.7s linear infinite paused; }
+  .sprite-iot { animation-duration: 1.5s; }
+  :is(.sprite-industry, .sprite-industry-tall) { animation-duration: 2.6s; }
+  :is(a, .tile, button):is(:hover, :focus-visible, :focus-within, :active) > .sprite, a:is(:hover, :focus-visible) > .thumb > .sprite { animation-play-state: running; }
+}
+@keyframes play { to { --frame: 20; } }

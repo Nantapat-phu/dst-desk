@@ -1,0 +1,59 @@
+---
+import Sprite from '../../components/Sprite.astro';
+import Tile from '../../components/Tile.astro';
+import { courses } from '../../data/courses';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/content';
+
+const posts = await getPosts(), filters = courses.filter((c) => posts.some((p) => p.course === c));
+---
+<Base title="Blog">
+  <div class="main">
+    <div class="top">
+      <div><h1>Blog</h1><p class="about" lang="th">โน้ตและเรื่องที่ควรรู้ของแต่ละวิชา</p></div>
+      {filters.length > 1 && (
+        <div class="buttons filters" role="group" aria-label="Filter by course">
+          <button type="button" class="key" aria-pressed="true" data-course="">All</button>
+          {filters.map((c) => <button type="button" class="key" aria-pressed="false" data-course={c.slug}>{c.name}</button>)}
+        </div>
+      )}
+    </div>
+    {posts.length > 0 ? (
+      <div class="feed all-posts">
+        {posts.map((p) => (
+          <div data-course={p.course.slug}>
+            <Tile theme={p.course.theme} kind="post" href={p.href}>
+              <div class="text"><span class="when">{p.course.name}</span><h2 class="name">{p.title}</h2><span class="more" lang="th">{p.description}</span></div>
+              <Sprite name={p.course.slug} fit={[210, 190, 74, 34]} />
+            </Tile>
+          </div>
+        ))}
+      </div>
+    ) : <p class="empty">No notes yet. They will show up here once they are written.</p>}
+  </div>
+</Base>
+
+<script>
+  import { onPage } from '../../lib/page';
+  onPage(() => {
+    const feed = document.querySelector('.feed'), keys = [...document.querySelectorAll<HTMLElement>('.filters button')];
+    for (const key of keys) key.addEventListener('click', () => {
+      const course = key.dataset.course!;
+      for (const k of keys) k.setAttribute('aria-pressed', String(k === key));
+      for (const post of feed!.querySelectorAll<HTMLElement>('[data-course]')) post.hidden = !!course && post.dataset.course !== course;
+      feed!.classList.toggle('all-posts', !course);
+    });
+  });
+</script>
+
+<style>
+  .about { color: var(--muted); font-size: 19px; margin-top: 6px; }
+  .filters { gap: 10px; }
+  .feed { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  /* wide and narrow in turn: 3 and 2, then 2 and 3 */
+  .all-posts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .all-posts > * { grid-column: span 2; }
+  .all-posts > :is(:nth-child(4n + 1), :nth-child(4n)) { grid-column: span 3; }
+  @media (max-width: 1160px) { .all-posts { grid-template-columns: 1fr 1fr; } .all-posts > :nth-child(n) { grid-column: auto; } }
+  @media (max-width: 600px) { .feed { grid-template-columns: 1fr; } }
+</style>

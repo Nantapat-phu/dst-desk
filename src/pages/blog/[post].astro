@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Sprite from '../../components/Sprite.astro';
+import Tile from '../../components/Tile.astro';
+import Base from '../../layouts/Base.astro';
+import { getPosts } from '../../lib/content';
+import { url } from '../../lib/url';
+import '../../styles/read.css';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { post: post.entry.id }, props: { post, others: posts.filter((p) => p !== post).slice(0, 6) } }));
+}) satisfies GetStaticPaths;
+const { post, others } = Astro.props, { course } = post, { Content } = await render(post.entry);
+---
+<Base title={post.title}>
+  <div class={`main theme-${course.theme}`}>
+    <Tile theme={course.theme} kind="hero" class="tile-top-post">
+      <div class="text">
+        <span class="when"><a class="link" href={url(`${course.slug}/`)}>{course.name}</a></span>
+        <h1>{post.title}</h1>
+        <p class="more" lang="th">{post.description}</p>
+      </div>
+      <Sprite name={course.slug} fit={[330, 244, 76, 40]} />
+    </Tile>
+    <div class="columns body">
+      {others.length > 0 && (
+        <aside class="side">
+          <nav aria-label="More notes">
+            <h2 class="heading-small">More notes</h2>
+            <ul>{others.map((p) => <li><a href={p.href}>{p.title}</a></li>)}</ul>
+          </nav>
+        </aside>
+      )}
+      <article lang="th">
+        <div class="read"><Content /></div>
+        {post.draft && <p class="sample">เนื้อหาตัวอย่าง ยังไม่ขึ้นเว็บจริง</p>}
+      </article>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .body { margin-top: 44px; }
+  .side ul { margin-top: 18px; }
+  article { grid-column: 2 / 5; }
+  /* on narrow screens the other notes come after this one */
+  @media (max-width: 1160px) { .body { display: flex; flex-direction: column; gap: 32px; } .side { order: 1; grid-template-columns: 1fr; margin: 0; } }
+</style>

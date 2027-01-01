@@ -1,0 +1,60 @@
+---
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+import '../styles/search.css';
+import '../styles/sprites.css';
+import '../styles/tile.css';
+
+interface Props { title?: string; home?: boolean }
+const { title, home } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0B1020" />
+    <title>{title ? `${title} | DST Desk` : 'DST Desk'}</title>
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <Font cssVariable="--font-bai" />
+    <Font cssVariable="--font-plex" />
+    <Font cssVariable="--font-looped" />
+    <ClientRouter />
+  </head>
+  <body>
+    <Header home={home} />
+    <main class="page"><slot /></main>
+    <script>
+      import { navigate } from 'astro:transitions/client';
+      import { loadFrames } from '../lib/sprite';
+      document.addEventListener('astro:page-load', loadFrames);
+
+      // A new page opens right at the topic in the link. A slow scroll would miss it, because fonts still move the text
+      document.addEventListener('astro:before-swap', (e) => { e.newDocument.documentElement.style.scrollBehavior = 'auto'; });
+      document.addEventListener('astro:page-load', () => { document.documentElement.style.scrollBehavior = ''; });
+
+      // Links to a # on the same page are the browser's own, and Astro skips those when Back returns to one from another page
+      let shown = location.pathname;
+      document.addEventListener('astro:after-swap', () => { shown = location.pathname; });
+      addEventListener('popstate', () => {
+        if (history.state || location.pathname === shown) return;
+        shown = location.pathname;
+        navigate(location.href, { history: 'replace' });
+      });
+
+      // the tile under the pointer leans toward it and carries a light
+      document.addEventListener('pointermove', (e) => {
+        const tile = e.target instanceof Element && e.pointerType !== 'touch' && e.target.closest<HTMLElement>('.tile');
+        if (!tile) return;
+        const r = tile.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, lean = Math.min(1, 420 / r.width);
+        tile.style.setProperty('--mx', `${x * 100}%`);
+        tile.style.setProperty('--my', `${y * 100}%`);
+        tile.style.setProperty('--ry', `${(x - .5) * 9 * lean}deg`);
+        tile.style.setProperty('--rx', `${(.5 - y) * 7 * lean}deg`);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+/** A day such as "Mar 1" and the days left until it. Inside .until-past the whole line goes away once the day has passed. */
+interface Props { date: string }
+const { date } = Astro.props;
+---
+<time datetime={date}>{new Date(date).toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>
+<b data-until={date}>&nbsp;</b>
+
+<script>
+  import { countdown } from '../lib/countdown';
+  import { onPage } from '../lib/page';
+  onPage(() => {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-until]')) {
+      const words = countdown(el.dataset.until!);
+      el.textContent = words;
+      el.closest('.until-past')?.toggleAttribute('hidden', !words);
+    }
+  });
+</script>

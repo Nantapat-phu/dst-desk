@@ -1,0 +1,6 @@
+---
+import type { Course } from '../data/courses';
+
+interface Props { classes: Course['classes'] }
+---
+{Astro.props.classes.map(([when, room]) => <span class="when"><span>{when}</span><span>{room}</span></span>)}

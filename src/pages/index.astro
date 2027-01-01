@@ -1,0 +1,79 @@
+---
+import ClassTimes from '../components/ClassTimes.astro';
+import Sprite from '../components/Sprite.astro';
+import Tile from '../components/Tile.astro';
+import { courses } from '../data/courses';
+import Base from '../layouts/Base.astro';
+import { getChapters, getPosts } from '../lib/content';
+import { url } from '../lib/url';
+
+const chapters = await getChapters(), posts = (await getPosts()).slice(0, 4);
+// in the order of the week, for phones and for the keyboard
+const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], day = (when: string) => week.indexOf(when.slice(0, 3));
+const tiles = courses.toSorted((a, b) => day(a.classes[0][0]) - day(b.classes[0][0])).map((course) => ({ course, href: url(`${course.slug}/`), first: chapters.find((c) => c.ready && c.course === course) }));
+---
+<Base home>
+  <h1 class="unseen">Courses</h1>
+  <div class="week">
+    {tiles.map(({ course, href, first }) => course.slug === 'mobile' ? (
+      <Tile theme={course.theme} kind="wide" grow={course} style={`grid-area:${course.slug}`}>
+        <div class="text"><ClassTimes classes={course.classes} /><h2 class="name"><a href={href}>{course.name}</a></h2></div>
+        {first && <div class="buttons"><a class="button" href={`${first.href}#summary`}>Summary</a><a class="button button-colour" href={`${first.href}#pre`}>Quiz</a></div>}
+        <Sprite name={course.slug} fit={[250, 262, 78, 34]} />
+      </Tile>
+    ) : (
+      <Tile theme={course.theme} kind={course.slug === 'industry' ? 'tall' : undefined} grow={course} href={href} style={`grid-area:${course.slug}`}>
+        <div class="text"><ClassTimes classes={course.classes} /><h2 class="name">{course.name}</h2></div>
+        {course.slug === 'industry'
+          ? <><Sprite name="industry-tall" fit={[216, 520, 50, 40]} class="tall" /><Sprite name="industry" fit={[200, 176]} class="short" /></>
+          : <Sprite name={course.slug} fit={[204, course.slug === 'security' ? 158 : 176]} />}
+      </Tile>
+    ))}
+  </div>
+
+  {posts.length > 0 && (
+    <section class="blog">
+      <div><h2>Blog</h2><p lang="th">โน้ตและเรื่องที่ควรรู้ของแต่ละวิชา</p></div>
+      {posts.map((post) => (
+        <a class={`theme-${post.course.theme}`} href={post.href}>
+          <span class="thumb"><Sprite name={post.course.slug} fit={[104, 84, 50, 14]} /></span>
+          <h3>{post.title}</h3>
+          <p lang="th">{post.description}</p>
+          <span class="course">{post.course.name}</span>
+        </a>
+      ))}
+    </section>
+  )}
+</Base>
+
+<style>
+  .week {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 344px; gap: 12px; padding-top: 12px;
+    grid-template-areas: 'ml iot industry mobile mobile' 'ml-lab iot-lab industry security-lab security';
+  }
+  .week:has(:global(.tile:hover)) :global(.tile:not(:hover)) { filter: brightness(.62) saturate(.8); }
+
+  .blog { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; padding: 52px 0 64px; }
+  .blog > div { padding-right: 20px; }
+  h2 { margin-bottom: 8px; }
+  .blog h2 { font-size: 32px; }
+  .blog p { color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .thumb { position: relative; display: block; overflow: hidden; height: 118px; margin-bottom: 18px; border-radius: 8px; background: radial-gradient(ellipse 75% 90% at 50% 85%, var(--glow), var(--deep)); }
+  h3 { margin-top: 4px; font-size: 20px; line-height: 1.3; }
+  .blog a p { margin: 8px 0; }
+  .course { display: block; color: var(--light); font-size: 16px; font-weight: 600; }
+  .blog a:hover h3 { color: var(--light); }
+  .blog a:hover .thumb { transform: translateY(-5px); box-shadow: 0 5px 0 color-mix(in srgb, var(--glow) 60%, #000), 0 16px 24px rgb(0 0 0 / .45); }
+  .blog a:active .thumb { transform: none; box-shadow: none; }
+  @media (prefers-reduced-motion: no-preference) { .thumb { transition: transform .14s, box-shadow .14s; } }
+
+  @media (max-width: 1160px) {
+    .week { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'ml ml-lab' 'iot iot-lab' 'industry industry' 'security security-lab' 'mobile mobile'; }
+    .blog { grid-template-columns: 1fr 1fr; row-gap: 28px; padding-top: 40px; }
+    .blog > div { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .week { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+    .blog { grid-template-columns: 1fr; row-gap: 24px; }
+  }
+</style>

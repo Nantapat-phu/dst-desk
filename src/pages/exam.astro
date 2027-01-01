@@ -1,0 +1,13 @@
+---
+import Exam from '../components/Exam';
+import { courses } from '../data/courses';
+import Base from '../layouts/Base.astro';
+import { getChapters, questionsIn } from '../lib/content';
+import '../styles/quiz.css';
+
+const chapters = await getChapters();
+const pool = courses.map(({ slug, name, theme }) => ({ slug, name, theme, questions: chapters.filter((c) => c.course.slug === slug).flatMap((c) => [...questionsIn(c, 'pre'), ...questionsIn(c, 'post')]) }));
+---
+<Base title="Practice exam">
+  <div class="main"><Exam client:load pool={pool} /></div>
+</Base>

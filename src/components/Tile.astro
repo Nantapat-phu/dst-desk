@@ -1,0 +1,21 @@
+---
+import type { Course, Theme } from '../data/courses';
+
+interface Props {
+  theme: Theme;
+  /** Makes the whole tile a link. */
+  href?: string;
+  kind?: 'tall' | 'wide' | 'hero' | 'link' | 'small' | 'side' | 'post';
+  /** The course this tile stands for, so it can grow into the next page. Once per page. */
+  grow?: Course;
+  class?: string;
+  style?: string;
+}
+const { theme, href, kind, grow, class: extra, style = '' } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag
+  href={href}
+  class:list={['tile', kind && `tile-${kind}`, `theme-${theme}`, extra]}
+  style={style + (grow ? `;view-transition-name:course-${grow.slug};view-transition-class:course` : '') || undefined}
+><slot /></Tag>

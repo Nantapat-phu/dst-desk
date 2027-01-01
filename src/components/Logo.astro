@@ -1,0 +1,19 @@
+---
+import { url } from '../lib/url';
+---
+<a class="logo" href={url()} aria-label="DST Desk">
+  <svg viewBox="1 0 415 102" aria-hidden="true" fill="none" stroke="currentColor">
+    <path class="desk" pathLength="1" stroke-width="20" d="M168 11H384 M195 101V11 M374 11V101" />
+    <path stroke-width="20" d="M12 91V11H34A40 40 0 0 1 34 91Z M150 11H121A20 20 0 0 0 121 51H132A20 20 0 0 1 132 91H98" />
+    <path stroke-width="12" d="M223.5 94.5V49.5H237A22.5 22.5 0 0 1 237 94.5Z M277 78H311.5A17.2 17.2 0 1 0 305.5 91.5 M354 62H338.5A8 8 0 0 0 338.5 78H344A8.2 8.2 0 0 1 344 94.5H325 M378 82 404 55 M387 73 409 101" />
+  </svg>
+</a>
+
+<style>
+  .logo { display: block; padding: 6px 0; }
+  svg { display: block; width: 176px; }
+  @media (max-width: 600px) { svg { width: 134px; } }
+  @media (max-width: 389px) { svg { width: 116px; } }
+  @media (prefers-reduced-motion: no-preference) { .logo:hover .desk { animation: draw .8s cubic-bezier(.3, .7, .2, 1); } }
+  @keyframes draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+</style>
