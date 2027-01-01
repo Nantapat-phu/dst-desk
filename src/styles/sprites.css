@@ -20,6 +20,8 @@
   left: calc(var(--c) - var(--x) * var(--z, 1)); bottom: calc(var(--b) - var(--y) * var(--z, 1));
 }
 .sprite.ready { background: var(--frames) calc(var(--frame) * 100% / 19) 0 / 2000% 100% repeat-x; }
+/* Safari counts in fractions on the way, which would slide the strip sideways instead of changing frames */
+@supports (width: round(1.5px, 1px)) { .sprite.ready { background-position-x: calc(round(var(--frame), 1) * 100% / 19); } }
 :is(a, .tile, button):is(:hover, :focus-visible, :focus-within, :active) > .sprite, a:is(:hover, :focus-visible) > .thumb > .sprite { --frame: 19; }
 
 @media (prefers-reduced-motion: no-preference) {
