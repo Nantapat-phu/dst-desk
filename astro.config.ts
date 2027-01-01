@@ -8,7 +8,7 @@ const google = (name: string, cssVariable: `--${string}`, weights: [number, ...n
 
 export default defineConfig({
   site: 'https://nantapat-phu.github.io',
-  base: '/dst-desk',
+  base: '/DST-Desk',
   trailingSlash: 'always',
   integrations: [react()],
   fonts: [

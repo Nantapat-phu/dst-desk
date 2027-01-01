@@ -1,21 +1,21 @@
-<p align="center"><a href="https://nantapat-phu.github.io/dst-desk/"><img src=".github/images/banner.webp" alt="DST Desk: Year 2, Semester 2. All eight courses on one desk." width="100%"></a></p>
+<p align="center"><a href="https://nantapat-phu.github.io/DST-Desk/"><img src=".github/images/banner.webp" alt="DST Desk: Year 2, Semester 2. All eight courses on one desk." width="100%"></a></p>
 
-<h3 align="center"><a href="https://nantapat-phu.github.io/dst-desk/">Open DST Desk</a></h3>
+<h3 align="center"><a href="https://nantapat-phu.github.io/DST-Desk/">Open DST Desk</a></h3>
 
 <p align="center">Chapter summaries, quizzes and notes for DST Year 2, Semester 2, all in one place.<br>Read and practise right away. No account, and nothing about you is stored.</p>
 
 ## Courses
 
 <p align="center">
-<a href="https://nantapat-phu.github.io/dst-desk/ml/"><img src=".github/images/ml.webp" alt="Machine Learning" width="24%"></a>
-<a href="https://nantapat-phu.github.io/dst-desk/ml-lab/"><img src=".github/images/ml-lab.webp" alt="Machine Learning Lab" width="24%"></a>
-<a href="https://nantapat-phu.github.io/dst-desk/iot/"><img src=".github/images/iot.webp" alt="Internet of Things" width="24%"></a>
-<a href="https://nantapat-phu.github.io/dst-desk/iot-lab/"><img src=".github/images/iot-lab.webp" alt="Internet of Things Lab" width="24%"></a>
+<a href="https://nantapat-phu.github.io/DST-Desk/ml/"><img src=".github/images/ml.webp" alt="Machine Learning" width="24%"></a>
+<a href="https://nantapat-phu.github.io/DST-Desk/ml-lab/"><img src=".github/images/ml-lab.webp" alt="Machine Learning Lab" width="24%"></a>
+<a href="https://nantapat-phu.github.io/DST-Desk/iot/"><img src=".github/images/iot.webp" alt="Internet of Things" width="24%"></a>
+<a href="https://nantapat-phu.github.io/DST-Desk/iot-lab/"><img src=".github/images/iot-lab.webp" alt="Internet of Things Lab" width="24%"></a>
 <br>
-<a href="https://nantapat-phu.github.io/dst-desk/security/"><img src=".github/images/security.webp" alt="Computer Security" width="24%"></a>
-<a href="https://nantapat-phu.github.io/dst-desk/security-lab/"><img src=".github/images/security-lab.webp" alt="Security Lab" width="24%"></a>
-<a href="https://nantapat-phu.github.io/dst-desk/mobile/"><img src=".github/images/mobile.webp" alt="Mobile App Development" width="24%"></a>
-<a href="https://nantapat-phu.github.io/dst-desk/industry/"><img src=".github/images/industry.webp" alt="Industry Problems 2" width="24%"></a>
+<a href="https://nantapat-phu.github.io/DST-Desk/security/"><img src=".github/images/security.webp" alt="Computer Security" width="24%"></a>
+<a href="https://nantapat-phu.github.io/DST-Desk/security-lab/"><img src=".github/images/security-lab.webp" alt="Security Lab" width="24%"></a>
+<a href="https://nantapat-phu.github.io/DST-Desk/mobile/"><img src=".github/images/mobile.webp" alt="Mobile App Development" width="24%"></a>
+<a href="https://nantapat-phu.github.io/DST-Desk/industry/"><img src=".github/images/industry.webp" alt="Industry Problems 2" width="24%"></a>
 </p>
 
 ## What you can do
@@ -72,7 +72,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:4321/dst-desk/
+Then open http://localhost:4321/DST-Desk/
 
 | Command | What it does |
 |---|---|
