@@ -16,7 +16,7 @@ export default function ChapterQuiz({ chapter, kind, course, theme, pretest, pos
       <aside className="side">
         <div className={`tile tile-side theme-${theme}`} style={{ viewTransitionName: `course-${course}`, viewTransitionClass: 'course' } as CSSProperties}>
           <span className="when"><span>{run.result ? 'Correct' : 'Answered'}</span><span>{run.result?.right ?? answered} of {total}</span></span>
-          <Picture name={course} fit={[190, 158, 50, 26]} progress={(run.result?.right ?? answered) / total} />
+          <Picture name={course} fit={[230, 190, 50, 14]} progress={(run.result?.right ?? answered) / total} />
         </div>
         {!run.result && <Numbers name={name} run={run} all={all} />}
       </aside>

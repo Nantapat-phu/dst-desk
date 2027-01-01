@@ -19,14 +19,14 @@ const tiles = courses.toSorted((a, b) => day(a.classes[0][0]) - day(b.classes[0]
       <Tile theme={course.theme} kind="wide" grow={course} style={`grid-area:${course.slug}`}>
         <div class="text"><ClassTimes classes={course.classes} /><h2 class="name"><a href={href}>{course.name}</a></h2></div>
         {first && <div class="buttons"><a class="button" href={`${first.href}#summary`}>Summary</a><a class="button button-colour" href={`${first.href}#pre`}>Quiz</a></div>}
-        <Sprite name={course.slug} fit={[250, 262, 78, 34]} />
+        <Sprite name={course.slug} fit={[254, 296, 73.4, 22]} />
       </Tile>
     ) : (
       <Tile theme={course.theme} kind={course.slug === 'industry' ? 'tall' : undefined} grow={course} href={href} style={`grid-area:${course.slug}`}>
         <div class="text"><ClassTimes classes={course.classes} /><h2 class="name">{course.name}</h2></div>
         {course.slug === 'industry'
-          ? <><Sprite name="industry-tall" fit={[216, 520, 50, 40]} class="tall" /><Sprite name="industry" fit={[200, 176]} class="short" /></>
-          : <Sprite name={course.slug} fit={[204, course.slug === 'security' ? 158 : 176]} />}
+          ? <><Sprite name="industry-tall" fit={[237, 526, 50, 24]} class="tall" /><Sprite name="industry" fit={[223, 200]} class="short" /></>
+          : <Sprite name={course.slug} fit={[223, 200]} />}
       </Tile>
     ))}
   </div>
@@ -36,7 +36,7 @@ const tiles = courses.toSorted((a, b) => day(a.classes[0][0]) - day(b.classes[0]
       <div><h2>Blog</h2><p lang="th">โน้ตและเรื่องที่ควรรู้ของแต่ละวิชา</p></div>
       {posts.map((post) => (
         <a class={`theme-${post.course.theme}`} href={post.href}>
-          <span class="thumb"><Sprite name={post.course.slug} fit={[104, 84, 50, 14]} /></span>
+          <span class="thumb"><Sprite name={post.course.slug} fit={[159, 102, 50, 8]} /></span>
           <h3>{post.title}</h3>
           <p lang="th">{post.description}</p>
           <span class="course">{post.course.name}</span>
@@ -58,7 +58,7 @@ const tiles = courses.toSorted((a, b) => day(a.classes[0][0]) - day(b.classes[0]
   h2 { margin-bottom: 8px; }
   .blog h2 { font-size: 32px; }
   .blog p { color: var(--muted); font-size: 16px; line-height: 1.55; }
-  .thumb { position: relative; display: block; overflow: hidden; height: 118px; margin-bottom: 18px; border-radius: 8px; background: radial-gradient(ellipse 75% 90% at 50% 85%, var(--glow), var(--deep)); }
+  .thumb { position: relative; display: block; overflow: hidden; height: 118px; margin-bottom: 18px; border-radius: 8px; background: var(--deep); }
   h3 { margin-top: 4px; font-size: 20px; line-height: 1.3; }
   .blog a p { margin: 8px 0; }
   .course { display: block; color: var(--light); font-size: 16px; font-weight: 600; }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { search, sections, type Entry } from './search.ts';
 
-const entry = (title: string, lines: string[] = [], more: Partial<Entry> = {}): Entry => ({ title, about: lines[0] ?? '', lines, url: '', picture: '', theme: '', ...more });
+const entry = (title: string, lines: string[] = [], more: Partial<Entry> = {}): Entry => ({ title, about: lines[0] ?? '', lines, url: '', picture: 'ml', theme: '', ...more });
 const all = [
   entry('Computer Security', [], { about: 'ITDS271, Fri 9:00, IT322' }),
   entry('Chapter 1: Defense in layers', ['ป้องกันหลายชั้น', 'ลดความเสี่ยง ก่อนเกิดเหตุ', 'risk goes down'], { near: 'Computer Security' }),

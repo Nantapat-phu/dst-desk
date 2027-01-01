@@ -3,10 +3,10 @@ import { place, type SpriteName } from '../lib/sprite';
 
 interface Props {
   name: SpriteName;
-  /** Width and height to fit the object into, then its centre in percent and its distance from the bottom. */
+  /** Width and height to fit the drawing into, then its centre in percent and its distance from the bottom. */
   fit?: [number, number, number?, number?];
   class?: string;
 }
 const { name, fit, class: extra, ...rest } = Astro.props; // rest carries the parent's style scope
 ---
-<i class:list={['sprite', `sprite-${name}`, fit && 'placed', extra]} style={fit && place(name, ...fit)} aria-hidden="true" {...rest}></i>
+<svg class:list={['sprite', `sprite-${name}`, fit && 'placed', extra]} style={fit && place(name, ...fit)} aria-hidden="true" {...rest}><use href={`#pic-${name}`} /></svg>

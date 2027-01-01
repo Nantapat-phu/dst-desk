@@ -1,3 +1,5 @@
+import type { SpriteName } from './sprite';
+
 /** Finding text in courses, summaries, labs and posts. Thai has no spaces between words, so a match can start anywhere. */
 export interface Entry {
   title: string;
@@ -8,7 +10,7 @@ export interface Entry {
   /** Counts only together with a word found in the entry itself, so "security risk" works but "security" does not list every topic. */
   near?: string;
   url: string;
-  picture: string;
+  picture: SpriteName;
   theme: string;
 }
 

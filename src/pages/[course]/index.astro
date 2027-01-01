@@ -27,7 +27,7 @@ const details = course.instructor || course.midterm || course.links;
         <ClassTimes classes={course.classes.slice(1)} />
       </div>
       {first && <div class="buttons"><a class="button" href={lab ? first.href : `${first.href}#pre`}>Start {lab ? 'lab' : 'chapter'} {first.number}</a></div>}
-      <Sprite name={course.slug} fit={[330, 244, 76, 40]} />
+      <Sprite name={course.slug} fit={[420, 300, 76, 22]} />
     </Tile>
 
     <div class="columns body">
@@ -69,7 +69,7 @@ const details = course.instructor || course.midterm || course.links;
             {partner && (
               <Tile theme={partner.theme} kind="link" href={url(`${partner.slug}/`)}>
                 <div class="text"><ClassTimes classes={partner.classes} /><b class="name">{partner.name}</b></div>
-                <Sprite name={partner.slug} fit={[170, 140, 50, 24]} />
+                <Sprite name={partner.slug} fit={[200, 165, 50, 14]} />
               </Tile>
             )}
             {post && (
@@ -103,7 +103,7 @@ const details = course.instructor || course.midterm || course.links;
   h3 { font-size: 21px; line-height: 1.25; text-wrap: wrap; }
   small { display: block; font-size: 16px; line-height: 1.45; }
   .keys { display: flex; gap: 10px; }
-  li.ready { min-height: 116px; padding: 18px 22px; background: radial-gradient(ellipse 70% 130% at 88% 60%, var(--glow), transparent), var(--deep); box-shadow: none; color: #fff; }
+  li.ready { min-height: 116px; padding: 18px 22px; background: var(--deep); box-shadow: none; color: #fff; }
   li.ready .number { color: #fff; font-size: 52px; }
   li.ready h3 { font-size: 27px; }
   li.ready small { color: var(--light); }
@@ -115,7 +115,6 @@ const details = course.instructor || course.midterm || course.links;
     li.ready { padding: 18px 22px; }
     .keys { grid-column: 1 / -1; gap: 8px; }
     .keys .key { flex: 1; padding: 11px 6px 9px; }
-    li.ready { background: radial-gradient(ellipse 70% 90% at 92% 105%, var(--glow), transparent), var(--deep); } /* keeps the small text off the light */
     li.ready .number { font-size: 36px; }
     li.ready h3 { font-size: 23px; }
     .pair { grid-template-columns: 1fr; }

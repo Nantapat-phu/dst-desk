@@ -24,7 +24,7 @@ const posts = await getPosts(), filters = courses.filter((c) => posts.some((p) =
           <div data-course={p.course.slug}>
             <Tile theme={p.course.theme} kind="post" href={p.href}>
               <div class="text"><span class="when">{p.course.name}</span><h2 class="name">{p.title}</h2><span class="more" lang="th">{p.description}</span></div>
-              <Sprite name={p.course.slug} fit={[210, 190, 74, 34]} />
+              <Sprite name={p.course.slug} fit={[230, 230, 76, 24]} />
             </Tile>
           </div>
         ))}

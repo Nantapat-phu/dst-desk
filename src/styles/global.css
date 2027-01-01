@@ -12,11 +12,11 @@
   --body: var(--font-plex), sans-serif;
   --read: var(--font-looped), var(--font-plex), sans-serif;
 }
-.theme-ml { --deep: #0A1E5C; --glow: #2350D8; --light: #9DBBFF; --press: #1D43B4; }
-.theme-iot { --deep: #063B2C; --glow: #0E8A60; --light: #7FE3BC; --press: #0B6E4D; }
-.theme-security { --deep: #4A0B12; --glow: #C22A2A; --light: #FFA79E; --press: #A32020; }
-.theme-mobile { --deep: #46290A; --glow: #C97A0A; --light: #FFD07A; --press: #8F5607; }
-.theme-industry { --deep: #2B1259; --glow: #6D3BD0; --light: #CDB2FF; --press: #5B30B2; }
+.theme-ml { --deep: #0C2265; --glow: #2350D8; --light: #9DBBFF; --press: #1D43B4; }
+.theme-iot { --deep: #074130; --glow: #0E8A60; --light: #7FE3BC; --press: #0B6E4D; }
+.theme-security { --deep: #520D14; --glow: #C22A2A; --light: #FFA79E; --press: #A32020; }
+.theme-mobile { --deep: #4F2F0A; --glow: #C97A0A; --light: #FFD07A; --press: #8F5607; }
+.theme-industry { --deep: #301561; --glow: #6D3BD0; --light: #CDB2FF; --press: #5B30B2; }
 
 *, ::before, ::after { box-sizing: border-box; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

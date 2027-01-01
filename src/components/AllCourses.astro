@@ -9,7 +9,7 @@ const { current } = Astro.props;
 <div class="all">
   {courses.map((c) => (
     <a class={`theme-${c.theme}`} href={url(`${c.slug}/`)} aria-current={c.slug === current ? 'page' : undefined}>
-      <Sprite name={c.slug} fit={[92, 74, 50, 12]} /><b>{c.name}</b>
+      <Sprite name={c.slug} fit={[132, 106, 50, 10]} /><b>{c.name}</b>
     </a>
   ))}
 </div>
@@ -17,8 +17,7 @@ const { current } = Astro.props;
 <style>
   .all { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px; }
   a {
-    position: relative; display: block; overflow: hidden; height: 164px; padding: 12px 13px; border-radius: 8px;
-    background: radial-gradient(ellipse 90% 60% at 50% 88%, var(--glow), transparent), var(--deep);
+    position: relative; display: block; overflow: hidden; height: 164px; padding: 12px 13px; border-radius: 8px; background: var(--deep);
   }
   a:hover { transform: translateY(-4px); box-shadow: 0 5px 0 color-mix(in srgb, var(--glow) 60%, #000), 0 14px 20px rgb(0 0 0 / .4); }
   a[aria-current] { box-shadow: 0 0 0 3px var(--page), 0 0 0 5px var(--light); }

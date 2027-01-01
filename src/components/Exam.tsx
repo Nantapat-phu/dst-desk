@@ -44,7 +44,7 @@ export default function Exam({ pool }: { pool: Pool }) {
           <div className="picks">
             {pool.toSorted((a, b) => Number(!a.questions.length) - Number(!b.questions.length)).map((c) => (
               <button key={c.slug} type="button" className={`pick theme-${c.theme}`} disabled={!c.questions.length} aria-pressed={chosen.includes(c.slug)} onClick={() => toggle(c.slug)}>
-                <Picture name={c.slug} fit={[104, 96, 50, 18]} /><b>{c.name}</b><small>{c.questions.length ? count(c.questions.length, 'question') : 'No questions yet'}</small>
+                <Picture name={c.slug} fit={[150, 120, 50, 12]} /><b>{c.name}</b><small>{c.questions.length ? count(c.questions.length, 'question') : 'No questions yet'}</small>
               </button>
             ))}
           </div>
@@ -59,7 +59,7 @@ export default function Exam({ pool }: { pool: Pool }) {
             {!ids.length && <p>{all.length ? 'Choose at least one course' : 'No questions yet'}</p>}
             <button type="button" className="button" disabled={!ids.length} onClick={() => { startExam(ids, exam.size); scrollTo({ top: 0, behavior: 'instant' }); }}>Start exam</button>
           </div>
-          <Stopwatch fit={[196, 184, 82, 24]} minutes={exam.minutes} seconds={0} />
+          <Stopwatch fit={[200, 250, 80, 30]} minutes={exam.minutes} seconds={0} />
         </section>
       </div>
     </>;
@@ -75,7 +75,7 @@ export default function Exam({ pool }: { pool: Pool }) {
             ? <span className="when" role="timer"><span>{limit ? 'Time left' : 'Time'}</span><span>{clock(limit ? limit - used : used)}</span></span>
             : <span className="when"><span>Correct</span><span>{run.result!.right} of {run.ids.length}</span></span>}
           {/* one second ahead while running, because the hand takes that second to get there */}
-          <Stopwatch fit={[180, 170, 50, 24]} minutes={exam.minutes} seconds={running ? used + 1 : used} />
+          <Stopwatch fit={[180, 190, 50, 12]} minutes={exam.minutes} seconds={running ? used + 1 : used} />
         </div>
         {running && <Numbers name="exam" run={run} all={all} />}
       </aside>
