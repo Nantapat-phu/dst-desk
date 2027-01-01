@@ -5,7 +5,7 @@ export const sizes = {
   iot: [224, 256],
   'iot-lab': [208, 164],
   security: [266, 233],
-  'security-lab': [261, 221],
+  'security-lab': [215, 233],
   mobile: [218, 197],
   industry: [213, 248],
   'industry-tall': [213, 456],

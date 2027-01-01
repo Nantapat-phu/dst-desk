@@ -1,6 +1,7 @@
 ---
 import type { Course } from '../data/courses';
 
-interface Props { classes: Course['classes'] }
+interface Props { course: Course }
+const { course } = Astro.props;
 ---
-{Astro.props.classes.map(([when, room]) => <span class="when"><span>{when}</span><span>{room}</span></span>)}
+{course.classes.map(([when], i) => <span class="when"><span>{when}</span>{i === 0 && <span>{course.code}</span>}</span>)}
