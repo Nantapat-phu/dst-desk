@@ -1,0 +1,77 @@
+---
+// A blueprint behind every page: grid paper in the margins and, with `tools`, drawings of desk tools that end the page
+interface Props { tools?: boolean }
+const { tools } = Astro.props;
+const ticks = Array.from({ length: 53 }, (_, i) => `M${(16 + i * 8.7).toFixed(1)} 0v${i % 10 === 0 ? 22 : i % 5 === 0 ? 15 : 9}`).join('');
+---
+<div class="sheet" aria-hidden="true"></div>
+<div class:list={['lines', { tools }]} aria-hidden="true"></div>
+{tools && (
+  <svg class="drawing" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <g transform="translate(476 118)">
+      <path d="M0 0H486V54H0zM0 24H486" />
+      <path class="thin" d={ticks} />
+      <circle cx="467" cy="39" r="7" />
+    </g>
+    <path class="size" d="M476 85v14M962 85v14M476 92H962M485 88l-9 4 9 4M953 88l9 4-9 4" />
+    <text x="719" y="85">30 cm</text>
+
+    <g transform="translate(520 250)">
+      <path d="M0 12 44-4H150V26H0zM72-4v30M98-4v30M124-4v30" />
+      <path d="M130-10H384a10 10 0 0 1 10 10V22a10 10 0 0 1-10 10H130z" />
+      <rect x="176" y="5" width="120" height="12" rx="6" />
+      <rect x="216" y="-1" width="26" height="24" rx="4" />
+    </g>
+    <path class="thin" d="M500 261H936" stroke-dasharray="26 6 5 6" />
+    <path class="size" d="M520 299v14M914 299v14M520 306H914M529 302l-9 4 9 4M905 302l9 4-9 4" />
+    <text x="717" y="299">16 cm</text>
+
+    <g transform="translate(1080 84)">
+      <path d="M0 186V0L200 186zM42 146H114L42 79z" />
+      <path class="size" d="M150 186a50 50 0 0 1 13.5-34" />
+    </g>
+    <text x="1208" y="260">45°</text>
+
+    <g transform="translate(250 66)">
+      <path d="M0 0a13 13 0 1 1 .1 0zM-5-30h10v-22h-10zM-7 0-66 188l-4 20 14-15L4 3M7 0 62 176l3 22 10-4-5-21L14-3" />
+      <path d="M-40 96Q0 122 38 96" stroke-dasharray="6 5" />
+    </g>
+    <path class="size" d="M180 274a88 88 0 0 0 150-10" stroke-dasharray="3 6" />
+  </svg>
+)}
+
+<style>
+  .sheet, .lines, .drawing { z-index: -1; pointer-events: none; }
+
+  /* the drawing frame stays with the window */
+  .sheet { position: fixed; inset: 0; background: radial-gradient(70vw 70vh at 50% 30%, #182549, transparent); }
+  .sheet::before, .sheet::after { content: ''; position: absolute; border: solid rgb(169 190 245 / .4); border-width: 1.5px 1.5px 0; inset: 12px 12px 0; }
+  .sheet::after { border-color: rgb(169 190 245 / .22); border-width: 1px 1px 0; inset: 19px 19px 0; }
+
+  /* the grid fades out before the content, so no line runs under text */
+  .lines {
+    --room: max(48px, 50vw - 672px);
+    --fine: rgb(169 190 245 / .07); --bold: rgb(169 190 245 / .13);
+    --margins: linear-gradient(90deg, #000 calc(var(--room) - 26px), #0000 calc(var(--room) - 8px) calc(100% - var(--room) + 8px), #000 calc(100% - var(--room) + 26px));
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, var(--bold) 1px, #0000 1px) 0 0 / 120px 120px, linear-gradient(var(--bold) 1px, #0000 1px) 0 0 / 120px 120px,
+      linear-gradient(90deg, var(--fine) 1px, #0000 1px) 0 0 / 24px 24px, linear-gradient(var(--fine) 1px, #0000 1px) 0 0 / 24px 24px;
+    mask: var(--margins);
+  }
+  .lines.tools { mask: var(--margins), linear-gradient(0deg, #000 320px, #0000 390px); }
+
+  /* ends the page, and on a short page the window */
+  .drawing { position: sticky; top: 100vh; display: block; width: 100%; height: max(360px, 25vw); overflow: visible; fill: none; stroke: #A9BEF5; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  .thin { stroke-width: 1.1; }
+  .size { opacity: .75; }
+  text { fill: #C4D2FF; stroke: none; font: 500 15px var(--body); text-anchor: middle; }
+
+  @media (max-width: 1160px) { .sheet::before { inset: 6px 6px 0; } .sheet::after { display: none; } }
+  @media (max-width: 1000px) { .lines { --room: 20px; } }
+  @media (max-width: 600px) {
+    .lines { display: none; }
+    .lines.tools { display: block; mask: linear-gradient(0deg, #000 230px, #0000 280px); }
+    .drawing { height: 260px; }
+  }
+</style>

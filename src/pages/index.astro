@@ -12,7 +12,7 @@ const chapters = await getChapters(), posts = (await getPosts()).slice(0, 4);
 const week = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], day = (when: string) => week.indexOf(when.slice(0, 3));
 const tiles = courses.toSorted((a, b) => day(a.classes[0][0]) - day(b.classes[0][0])).map((course) => ({ course, href: url(`${course.slug}/`), first: chapters.find((c) => c.ready && c.course === course) }));
 ---
-<Base home>
+<Base home tools>
   <h1 class="unseen">Courses</h1>
   <div class="week">
     {tiles.map(({ course, href, first }) => course.slug === 'mobile' ? (

@@ -18,7 +18,7 @@ const chapters = (await getChapters()).filter((c) => c.course === course), first
 const post = (await getPosts()).find((p) => p.course === course);
 const details = course.instructor || course.midterm || course.links;
 ---
-<Base title={course.name}>
+<Base title={course.name} tools>
   <div class={`main theme-${course.theme}`}>
     <Tile theme={course.theme} kind="hero" grow={course}>
       <div class="text">

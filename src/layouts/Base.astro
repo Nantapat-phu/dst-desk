@@ -2,14 +2,15 @@
 import { Font } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import pictures from '../assets/pictures.svg?raw';
+import Backdrop from '../components/Backdrop.astro';
 import Header from '../components/Header.astro';
 import '../styles/global.css';
 import '../styles/search.css';
 import '../styles/sprites.css';
 import '../styles/tile.css';
 
-interface Props { title?: string; home?: boolean }
-const { title, home } = Astro.props;
+interface Props { title?: string; home?: boolean; tools?: boolean }
+const { title, home, tools } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -17,7 +18,7 @@ const { title, home } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0B1020" />
+    <meta name="theme-color" content="#121B36" />
     <title>{title ? `${title} | DST Desk` : 'DST Desk'}</title>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     <Font cssVariable="--font-bai" />
@@ -29,6 +30,7 @@ const { title, home } = Astro.props;
     <div class="pictures" aria-hidden="true" set:html={pictures} />
     <Header home={home} />
     <main class="page"><slot /></main>
+    <Backdrop tools={tools} />
     <script>
       import { navigate } from 'astro:transitions/client';
       // A new page opens right at the topic in the link. A slow scroll would miss it, because fonts still move the text

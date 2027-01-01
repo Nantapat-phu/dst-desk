@@ -59,7 +59,7 @@
   .read table { display: block; overflow-x: auto; }
 }
 
-try-risk { display: grid; gap: 12px; margin-bottom: 16px; padding: 16px 18px 12px; border-radius: 9px; background: #141B33; }
+try-risk { display: grid; gap: 12px; margin-bottom: 16px; padding: 16px 18px 12px; border-radius: 9px; background: #0D142B; }
 try-risk [role='group'] { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; }
 try-risk [role='group'] span { flex: 1; }
 try-risk .key { padding: 8px 14px 6px; font-size: 16px; line-height: 1.8; }

@@ -23,8 +23,19 @@ const current = (path: string) => (Astro.url.pathname.startsWith(url(path)) ? 'p
   </div>
 </header>
 
+<script>
+  import { onPage } from '../lib/page';
+  const look = () => { const header = document.querySelector('header')!; header.classList.toggle('scrolled', scrollY > parseFloat(getComputedStyle(header).getPropertyValue('--tuck'))); };
+  onPage(look);
+  addEventListener('scroll', look, { passive: true });
+</script>
+
 <style>
-  header { position: relative; z-index: 1; padding-top: 22px; }
+  /* stays at the top while the page scrolls, without the empty room above it */
+  header { --tuck: 28px; position: sticky; z-index: 3; top: calc(-1 * var(--tuck)); padding-top: 22px; }
+  header::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(var(--tuck) + var(--bar)); background: var(--page); box-shadow: 0 1px 0 #2C3654, 0 10px 22px rgb(0 0 0 / .4); opacity: 0; }
+  .scrolled::before { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) { header::before, .exam-day, .bar :global(.search) { transition: opacity .15s, visibility .15s; } }
   .bar { display: flex; align-items: center; gap: 36px; min-height: 88px; }
   nav { display: flex; align-items: center; gap: 14px; margin-left: auto; }
   .watch { --ground: 0; --line: .8; width: 25px; height: 42px; margin: -11px 0 -9px -4px; }
@@ -40,10 +51,16 @@ const current = (path: string) => (Astro.url.pathname.startsWith(url(path)) ? 'p
   @media (max-width: 1160px) { nav .key { padding: 9px 14px 7px; } }
   @media (min-width: 1001px) and (max-width: 1160px) { .bar { gap: 24px; } }
   @media (max-width: 1000px) {
+    header { --tuck: 26px; }
     .bar { flex-wrap: wrap; gap: 8px 20px; padding-top: 12px; padding-bottom: 14px; }
+    /* only the first row stays: the search below it would take a fifth of a phone */
+    .scrolled { pointer-events: none; }
+    .scrolled .bar > :global(*) { pointer-events: auto; }
+    .scrolled .bar :global(.search) { visibility: hidden; opacity: 0; }
   }
   @media (max-width: 600px) {
-    header { padding-top: 8px; }
+    header { --tuck: 12px; padding-top: 8px; }
+    .scrolled .exam-day { visibility: hidden; opacity: 0; }
     .bar { row-gap: 14px; }
     nav { gap: 8px; }
     nav .key { padding: 8px 11px 6px; font-size: 16px; }
@@ -51,5 +68,6 @@ const current = (path: string) => (Astro.url.pathname.startsWith(url(path)) ? 'p
     .exam-day { order: 4; flex: 1 0 100%; }
     .exam-day :global(b) { display: inline; margin-left: 8px; }
   }
+  @media (max-width: 345px) { header { position: relative; top: 0; } } /* the keys need a second row here */
   @media (max-width: 389px) { .bar { column-gap: 10px; } nav { gap: 6px; } nav .key { padding: 8px 9px 6px; font-size: 15px; } }
 </style>

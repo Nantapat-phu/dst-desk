@@ -1,5 +1,5 @@
 /* Coloured blocks with an object standing in them. Plain .tile is the size used on the home page. */
-.tile { position: relative; display: block; overflow: hidden; padding: 18px 20px; border-radius: 8px; background: var(--deep); color: #fff; }
+.tile { position: relative; display: block; overflow: hidden; padding: 18px 20px; border-radius: 8px; background: var(--deep); box-shadow: 0 2px 3px rgb(0 0 0 / .3), 0 12px 22px rgb(0 0 0 / .28); color: #fff; }
 .tile::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
   background: radial-gradient(circle 230px at var(--mx, 50%) var(--my, 70%), color-mix(in srgb, var(--light) 20%, transparent), transparent);

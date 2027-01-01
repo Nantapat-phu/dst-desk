@@ -7,7 +7,7 @@ import { getPosts } from '../../lib/content';
 
 const posts = await getPosts(), filters = courses.filter((c) => posts.some((p) => p.course === c));
 ---
-<Base title="Blog">
+<Base title="Blog" tools>
   <div class="main">
     <div class="top">
       <div><h1>Blog</h1><p class="about" lang="th">โน้ตและเรื่องที่ควรรู้ของแต่ละวิชา</p></div>
